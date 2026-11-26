@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../css/milligram.css">
     <link rel="stylesheet" href="../css/dark.css" />
 
-    <title>Scale Converter</title>
+    <title>Architectural Scale Converter</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Convert feet and inches to millimetres at an architectural drawing scale.">
     <style>
@@ -139,10 +139,10 @@
 <script>
     // Each scale: paper inches representing 1'-0" (12" = 1:1).
     const SCALES = [
-        ["3/16″ = 1′-0″", 3 / 16],
         ["1/16″ = 1′-0″", 1 / 16],
         ["3/32″ = 1′-0″", 3 / 32],
         ["1/8″ = 1′-0″", 1 / 8],
+        ["3/16″ = 1′-0″", 3 / 16],
         ["1/4″ = 1′-0″", 1 / 4],
         ["3/8″ = 1′-0″", 3 / 8],
         ["1/2″ = 1′-0″", 1 / 2],
@@ -155,7 +155,8 @@
     const MM_PER_INCH = 25.4;
 
     const $ = id => document.getElementById(id);
-    SCALES.forEach(([label, v]) => $("scale").add(new Option(label, v)));  // first = 3/16″, the default
+    SCALES.forEach(([label, v]) => $("scale").add(new Option(label, v)));
+    $("scale").value = String(1 / 2);  // default: 1/2″ = 1′-0″
 
     // Accepts "6", "6.5", "1/2", "6 1/2", "6-1/2"; empty = 0; returns NaN if invalid.
     function parse(s) {
