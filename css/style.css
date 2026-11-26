@@ -593,6 +593,63 @@ body.lightbox-open {
   display: none;
 }
 
+/* --- Architectural Tools (homepage) --- */
+
+.tools-intro {
+  margin: -0.75rem 0 1.5rem;
+  color: var(--text-muted);
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.tool-card:hover {
+  color: var(--text);
+  background: var(--surface-alt);
+  border-color: var(--accent);
+}
+
+.tool-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tool-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.tool-desc {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.tool-cta {
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
 /* --- Footer --- */
 
 footer {
@@ -624,7 +681,8 @@ footer {
     padding-top: 0;
   }
 
-  .project-grid {
+  .project-grid,
+  .tool-grid {
     grid-template-columns: 1fr;
   }
 
